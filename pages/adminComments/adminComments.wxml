@@ -1,0 +1,35 @@
+<view class="page-container">
+  <view class="top-bar">
+    <text class="page-title">评论管理</text>
+  </view>
+
+  <view wx:if="{{comments.length === 0 && !isLoading}}" class="empty-tip">暂无评论数据</view>
+
+  <view class="comment-card" wx:for="{{comments}}" wx:key="_id">
+    <view class="comment-header">
+      <image
+        class="comment-avatar"
+        src="{{item.userInfo.avatarUrl || '/images/default-avatar.png'}}"
+        mode="aspectFill"
+      />
+      <view class="comment-user-info">
+        <text class="comment-nickname">{{item.userInfo.nickName || '匿名用户'}}</text>
+        <text class="comment-meta">{{item.attractionName}} · {{item.formatTime}}</text>
+      </view>
+    </view>
+
+    <text class="comment-content">{{item.content}}</text>
+
+    <view class="comment-footer">
+      <text class="comment-id">ID: {{item._id}}</text>
+      <text class="btn-delete" data-id="{{item._id}}" bindtap="deleteComment">删除</text>
+    </view>
+  </view>
+
+  <view class="loading-more" wx:if="{{isLoading}}">
+    <text>加载中...</text>
+  </view>
+  <view class="loading-more" wx:elif="{{!hasMore && comments.length > 0}}">
+    <text>已加载全部评论</text>
+  </view>
+</view>

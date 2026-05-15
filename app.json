@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/commentList/commentList",
+    "pages/postComment/postComment",
+    "pages/userCenter/userCenter",
+    "pages/adminIndex/adminIndex",
+    "pages/adminNotice/adminNotice",
+    "pages/adminAttraction/adminAttraction",
+    "pages/adminComments/adminComments"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "园区智慧导览",
+    "navigationBarTextStyle": "black"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "我们需要您的位置以提供导航服务"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "onLocationChange",
+    "startLocationUpdate",
+    "chooseLocation"
+  ],
+  "sitemapLocation": "sitemap.json"
+}

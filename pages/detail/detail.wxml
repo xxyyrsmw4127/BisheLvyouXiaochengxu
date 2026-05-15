@@ -1,0 +1,49 @@
+<view class="detail-container">
+  
+  <swiper class="image-swiper" indicator-dots="{{true}}" autoplay="{{true}}" circular="{{true}}">
+    <block wx:for="{{detail.images}}" wx:key="*this">
+      <swiper-item>
+        <image mode="aspectFill" src="{{item}}" class="slide-image"/>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class="content-panel">
+    
+    <text class="title">{{detail.name}}</text>
+    <view class="info-tag-group">
+      <text class="tag">{{detail.category}}</text>
+      <text class="tag">⭐⭐⭐⭐</text>
+    </view>
+    
+    <view class="audio-player">
+      <text class="section-title">🔊 语音导览</text>
+      <view class="player-controls">
+        <text 
+          class="play-btn" 
+          bindtap="togglePlay"
+        >
+          {{isPlaying ? '⏸️ 暂停导览' : '▶️ 播放导览'}}
+        </text>
+        <view class="progress-bar-area">
+          <progress percent="{{progressPercent}}" stroke-width="3" color="#4CAF50" class="progress-bar"/>
+          <text class="time-text">{{currentTimeText}} / {{durationText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="introduction-section">
+      <text class="section-title">📘 景点介绍</text>
+      <rich-text nodes="{{detail.description}}"></rich-text>
+    </view>
+    
+    <view class="comment-area" bindtap="goToComments">
+      <text class="section-title">💬 用户互动与评论 ({{comments.length}})</text>
+      <view class="comment-preview">
+        <text class="preview-text">查看所有评论或留下您的点评...</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+
+  </view>
+</view>

@@ -1,0 +1,30 @@
+<!--pages/commentList/commentList.wxml-->
+<view class="container">
+  <view class="comment-list" wx:if="{{comments.length > 0}}">
+    <view class="comment-item" wx:for="{{comments}}" wx:key="_id">
+      <image class="avatar" src="{{item.userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="content-box">
+        <view class="header">
+          <text class="nickname">{{item.userInfo.nickName || '匿名用户'}}</text>
+          <text class="date">{{item.formatTime}}</text>
+        </view>
+        <view class="content-text">{{item.content}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="empty-state" wx:elif="{{!isLoading}}">
+    <text>暂无评价，点击下方按钮发布第一条评价</text>
+  </view>
+
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <text>加载中...</text>
+  </view>
+  <view class="no-more" wx:if="{{!hasMore && comments.length > 0}}">
+    <text>已加载全部评价</text>
+  </view>
+
+  <view class="footer-btn-area">
+    <button class="post-btn" type="primary" bindtap="goToPost">发布评价</button>
+  </view>
+</view>

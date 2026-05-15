@@ -1,0 +1,133 @@
+/* 1. 整体容器：渐变背景 */
+.container {
+  height: 100vh;
+  background: linear-gradient(180deg, #5B86E5 0%, #36D1DC 100%);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* 2. 隐私弹窗：磨砂玻璃效果 */
+.privacy-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.privacy-box {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0,0,0,0.2);
+}
+
+.privacy-title { font-weight: bold; font-size: 34rpx; margin-bottom: 20rpx; text-align: center; color: #333; }
+.privacy-content { font-size: 28rpx; color: #666; margin-bottom: 40rpx; line-height: 1.6; }
+.privacy-footer { display: flex; gap: 20rpx; }
+.btn-cancel, .btn-agree { flex: 1; font-size: 30rpx; height: 80rpx; line-height: 80rpx; border-radius: 40rpx; margin: 0; }
+.btn-cancel { background: #f2f2f2; color: #666; }
+.btn-agree { background: #5B86E5; color: #fff; }
+
+/* 3. 未登录状态面板 */
+.login-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 150rpx;
+}
+
+.logo {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 30rpx;
+  margin-bottom: 80rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.15);
+  border: 4rpx solid rgba(255,255,255,0.5);
+}
+
+.login-btn {
+  width: 500rpx !important; /* 强制固定宽度 */
+  background: #fff !important;
+  color: #5B86E5 !important;
+  font-weight: bold;
+  border-radius: 50rpx !important;
+  box-shadow: 0 10rpx 20rpx rgba(0,0,0,0.15);
+}
+
+/* 4. 已登录状态面板 */
+.user-panel {
+  margin-top: 150rpx;
+  flex: 1;
+  background: #f8f9fa;
+  border-radius: 60rpx 60rpx 0 0;
+  padding: 50rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+  margin-bottom: 40rpx;
+}
+
+/* 头像按钮重置 */
+.avatar-btn {
+  padding: 0 !important;
+  width: 130rpx !important;
+  height: 130rpx !important;
+  border-radius: 50% !important;
+  background: none !important;
+  margin: 0 30rpx 0 0 !important;
+}
+.avatar-btn::after { border: none !important; }
+
+.avatar {
+  width: 130rpx;
+  height: 130rpx;
+  border-radius: 50%;
+  background: #eee;
+}
+
+.info-right { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+.nick-input {
+  font-size: 34rpx;
+  font-weight: bold;
+  height: 60rpx;
+  margin-bottom: 6rpx;
+  color: #333;
+  border-bottom: 1px dashed #ddd; /* 虚线提示可编辑 */
+}
+
+.uid { font-size: 22rpx; color: #999; }
+
+/* 菜单列表 */
+.menu-group { 
+  background: #fff; 
+  border-radius: 24rpx; 
+  padding: 0 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+}
+.menu-item {
+  padding: 32rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  font-size: 30rpx;
+  display: flex;
+  justify-content: space-between;
+  color: #333;
+}
+.menu-item:last-child { border-bottom: none; }

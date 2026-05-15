@@ -1,0 +1,33 @@
+<view class="admin-container" wx:if="{{isAdmin}}">
+  <view class="admin-header">
+    <text class="header-title">管理后台</text>
+    <text class="header-sub">园区智慧导览 · 管理端</text>
+  </view>
+
+  <view class="menu-grid">
+    <view class="menu-item" bindtap="navToNotice">
+      <text class="menu-emoji">📢</text>
+      <text class="menu-text">公告管理</text>
+      <text class="menu-desc">发布、编辑园区公告</text>
+    </view>
+    <view class="menu-item" bindtap="navToAttraction">
+      <text class="menu-emoji">🏛️</text>
+      <text class="menu-text">景点管理</text>
+      <text class="menu-desc">增删改景点信息</text>
+    </view>
+    <view class="menu-item" bindtap="navToComment">
+      <text class="menu-emoji">💬</text>
+      <text class="menu-text">评论管理</text>
+      <text class="menu-desc">查看、删除用户评论</text>
+    </view>
+    <view class="menu-item" bindtap="navToSetting">
+      <text class="menu-emoji">⚙️</text>
+      <text class="menu-text">系统设置</text>
+      <text class="menu-desc">开发中...</text>
+    </view>
+  </view>
+</view>
+
+<view class="loading-page" wx:else>
+  <text class="loading-text">正在校验管理员权限...</text>
+</view>

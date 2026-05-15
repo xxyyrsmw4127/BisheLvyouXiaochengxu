@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="input-section">
+    <textarea 
+      class="comment-input" 
+      placeholder="请输入您对该景点的评价..." 
+      maxlength="500" 
+      bindinput="onInput">
+    </textarea>
+    <view class="word-count">{{content.length}}/500</view>
+  </view>
+  
+  <view class="btn-section">
+    <button 
+      class="submit-btn" 
+      type="primary" 
+      disabled="{{isSubmitting}}" 
+      bindtap="submitComment">
+      提交评价
+    </button>
+  </view>
+</view>

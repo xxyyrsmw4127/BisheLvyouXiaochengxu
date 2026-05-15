@@ -1,0 +1,27 @@
+<!-- components/privacy-popup/privacy-popup.wxml -->
+<view wx:if="{{showPopup}}" class="privacy-popup-mask">
+  <view class="privacy-popup-container">
+    <view class="popup-header">
+      <text class="popup-title">用户隐私保护指引</text>
+    </view>
+    
+    <scroll-view class="popup-content" scroll-y>
+      <text class="content-text">
+        感谢您使用我们的服务！我们非常重视您的隐私保护。\n\n
+        为了向您提供更好的服务体验，我们需要获取您的以下信息：\n
+        1. 微信头像、昵称：用于个性化展示和身份识别\n
+        2. 用户基本信息：用于完善会员资料\n\n
+        我们承诺：\n
+        - 严格遵守相关法律法规\n
+        - 不会将您的信息用于其他目的\n
+        - 保障您的信息安全\n\n
+        点击"同意"即表示您已阅读并同意《用户协议》和《隐私政策》。
+      </text>
+    </scroll-view>
+    
+    <view class="popup-footer">
+      <button class="btn-cancel" bindtap="handleDisagree">不同意</button>
+      <button class="btn-agree" bindtap="handleAgree">同意</button>
+    </view>
+  </view>
+</view>

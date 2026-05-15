@@ -1,0 +1,134 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- ====== 地图 ====== -->
+  <map
+    id="parkMap"
+    class="map-view"
+    longitude="{{longitude}}"
+    latitude="{{latitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    polyline="{{polylines}}"
+    show-location="{{true}}"
+    enable-3D="{{true}}"
+    show-compass="{{true}}"
+    enable-overlooking="{{true}}"
+    enable-zoom="{{true}}"
+    enable-scroll="{{true}}"
+    enable-rotate="{{true}}"
+    bindmarkertap="onMarkerTap"
+  >
+    <!-- 地图右上角控件 -->
+    <cover-view class="map-controls">
+      <cover-view wx:if="{{locationError}}" class="location-error-tip" bindtap="reGetLocation">
+        📍 定位失败，点击重试
+      </cover-view>
+      <cover-view class="control-btn" bindtap="refreshWeather">
+        <cover-image src="/images/refresh.png" class="control-btn-icon"/>
+      </cover-view>
+      <cover-view class="control-btn" bindtap="showLocationInfo">
+        <cover-image src="/images/location.png" class="control-btn-icon"/>
+      </cover-view>
+    </cover-view>
+  </map>
+
+  <!-- ====== 顶部信息栏：天气 + 公告 ====== -->
+  <view class="top-bar">
+    <view class="weather-card" bindtap="refreshWeather">
+      <text class="weather-emoji">{{weather.icon}}</text>
+      <view class="weather-info">
+        <text class="weather-temp">{{weather.temp}}°C</text>
+        <text class="weather-desc">{{weather.text}}</text>
+      </view>
+    </view>
+
+    <view class="notice-card">
+      <text class="notice-tag">📢</text>
+      <swiper
+        class="notice-swiper"
+        autoplay
+        circular
+        vertical
+        interval="3500"
+        duration="500"
+      >
+        <swiper-item
+          wx:for="{{notices}}"
+          wx:key="_id"
+          bindtap="onNoticeTap"
+          data-id="{{item._id}}"
+        >
+          <view class="notice-text">{{item.content}}</view>
+        </swiper-item>
+      </swiper>
+    </view>
+  </view>
+
+  <!-- ====== 当前路线信息条 ====== -->
+  <view wx:if="{{routeInfo}}" class="route-info-bar">
+    <view class="route-info-left">
+      <text class="route-info-name">🚶 {{currentRoute.name}}</text>
+      <text class="route-info-detail">{{routeInfo.stopsCount}}个景点 · {{routeInfo.distance}} · 约{{routeInfo.duration}}</text>
+    </view>
+    <view class="route-info-close" bindtap="clearRoute">✕</view>
+  </view>
+
+  <!-- ====== 右侧悬浮按钮 ====== -->
+  <view class="side-buttons">
+    <view class="side-btn" bindtap="goToUserCenter">
+      <image class="side-btn-icon" src="/images/user.png"/>
+    </view>
+    <view class="side-btn" bindtap="moveToLocation">
+      <image class="side-btn-icon" src="/images/center.png"/>
+    </view>
+  </view>
+
+  <!-- ====== 底部路线操作 ====== -->
+  <view class="bottom-bar">
+    <button class="btn-route" bindtap="showRoutePicker">🗺️ 选择路线</button>
+    <button wx:if="{{currentRoute}}" class="btn-clear" bindtap="clearRoute">❌ 清除</button>
+  </view>
+
+  <!-- ====== 路线选择弹窗 ====== -->
+  <view wx:if="{{showRoutePicker}}" class="modal-wrapper">
+    <view class="modal-mask" bindtap="hideRoutePicker"/>
+    <view class="modal-body">
+      <view class="modal-head">
+        <text class="modal-head-title">选择游览路线</text>
+        <text class="modal-head-close" bindtap="hideRoutePicker">✕</text>
+      </view>
+
+      <scroll-view scroll-y class="route-scroll">
+        <view
+          wx:for="{{routes}}"
+          wx:key="id"
+          class="route-card {{currentRoute.id === item.id ? 'route-card-active' : ''}}"
+          bindtap="selectRoute"
+          data-id="{{item.id}}"
+        >
+          <view class="route-card-top">
+            <text class="route-card-name">{{item.name}}</text>
+            <text class="route-card-arrow">→</text>
+          </view>
+          <text class="route-card-desc">{{item.desc || ''}}</text>
+          <view class="route-card-meta">
+            <text class="route-card-stops">📍 {{item.stops.length}}个景点</text>
+            <text class="route-card-preview">{{item.stops[0]}} → ... → {{item.stops[item.stops.length - 1]}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="modal-foot">
+        <button class="btn-cancel" bindtap="hideRoutePicker">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== 全屏加载遮罩（纯CSS动画） ====== -->
+  <view wx:if="{{isLoading}}" class="loading-mask">
+    <view class="loading-box">
+      <view class="spinner"/>
+      <text class="loading-label">定位中...</text>
+    </view>
+  </view>
+</view>

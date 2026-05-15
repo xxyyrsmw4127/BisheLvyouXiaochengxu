@@ -1,0 +1,99 @@
+page {
+  background-color: #f8f8f8;
+}
+
+.container {
+  display: block; 
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 100vh;
+  /* 核心修改：强制覆盖全局的 padding: 200rpx 0，设置顶部边距为 20rpx，底部留出 140rpx 防止按钮遮挡 */
+  padding: 20rpx 0 140rpx 0; 
+}
+
+.comment-list {
+  padding: 0 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.comment-item {
+  display: flex;
+  background-color: #ffffff;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background-color: #eeeeee;
+  flex-shrink: 0;
+}
+
+.content-box {
+  flex: 1;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.nickname {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.date {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.content-text {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.empty-state, .loading-state, .no-more {
+  text-align: center;
+  padding: 40rpx;
+  font-size: 26rpx;
+  color: #999999;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.footer-btn-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  background-color: #ffffff;
+  border-top: 1rpx solid #eeeeee;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.post-btn {
+  width: 100% !important;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  font-weight: normal;
+  background-color: #07c160;
+  color: #ffffff;
+  padding: 20rpx 0;
+}
